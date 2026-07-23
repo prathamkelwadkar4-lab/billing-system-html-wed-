@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pratham AI Assistant</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-robot"></i>
+            <span>Pratham AI</span>
+        </div>
+
+        <button class="new-chat">
+            <i class="fa-solid fa-plus"></i>
+            New Chat
+        </button>
+
+        <div class="history">
+
+            <h3>Recent Chats</h3>
+
+            <div class="chat-item">
+                <i class="fa-regular fa-message"></i>
+                HTML Questions
+            </div>
+
+            <div class="chat-item">
+                <i class="fa-regular fa-message"></i>
+                Java Project
+            </div>
+
+            <div class="chat-item">
+                <i class="fa-regular fa-message"></i>
+                Cloud Computing
+            </div>
+
+        </div>
+
+        <div class="bottom-menu">
+
+            <div class="menu">
+                <i class="fa-solid fa-gear"></i>
+                Settings
+            </div>
+
+            <div class="menu">
+                <i class="fa-solid fa-circle-info"></i>
+                Help
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Main Area -->
+
+    <div class="main">
+
+        <!-- Header -->
+
+        <div class="header">
+
+            <h2>Pratham AI Assistant</h2>
+
+            <div class="profile">
+                <img src="https://via.placeholder.com/40" alt="">
+            </div>
+
+        </div>
+
+        <!-- Chat Area -->
+
+        <div class="chat-area" id="chatArea">
+
+            <div class="message ai">
+
+                <div class="icon">
+                    🤖
+                </div>
+
+                <div class="text">
+                    Hello Pratham! 👋 <br>
+                    How can I help you today?
+                </div>
+
+            </div>
+
+            <div class="message user">
+
+                <div class="text">
+                    Build me an AI Website.
+                </div>
+
+            </div>
+
+            <div class="message ai">
+
+                <div class="icon">
+                    🤖
+                </div>
+
+                <div class="text">
+                    Sure! I can help you build an AI Assistant Website.
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Input Area -->
+
+        <div class="input-area">
+
+            <button>
+                <i class="fa-solid fa-paperclip"></i>
+            </button>
+
+            <input
+            type="text"
+            id="message"
+            placeholder="Type your message...">
+
+            <button>
+                <i class="fa-solid fa-microphone"></i>
+            </button>
+
+            <button id="sendBtn">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
