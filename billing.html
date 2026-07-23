@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Billing System</title>
+
+<link rel="stylesheet" href="dashboard1.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<div class="logo">
+<i class="fa-solid fa-cash-register"></i>
+<h2>Billing</h2>
+</div>
+
+<ul>
+
+<li>
+<a href="dashboard.html">
+<i class="fa-solid fa-house"></i>
+Dashboard
+</a>
+</li>
+
+<li class="active">
+<a href="billing.html">
+<i class="fa-solid fa-file-invoice-dollar"></i>
+Billing
+</a>
+</li>
+
+<li>
+<a href="customer.html">
+<i class="fa-solid fa-users"></i>
+Customers
+</a>
+</li>
+
+<li>
+<a href="product.html">
+<i class="fa-solid fa-box"></i>
+Products
+</a>
+</li>
+
+<li>
+<a href="report.html">
+<i class="fa-solid fa-chart-line"></i>
+Reports
+</a>
+</li>
+
+<li>
+<a href="index.html">
+<i class="fa-solid fa-right-from-bracket"></i>
+Logout
+</a>
+</li>
+
+</ul>
+
+</div>
+
+<div class="main">
+
+<div class="topbar">
+
+<h1>Billing System</h1>
+
+</div>
+
+<div class="section">
+
+<h2>Create Bill</h2>
+
+<form id="billForm">
+
+<div class="row">
+
+<div class="input-box">
+
+<label>Bill No</label>
+
+<input
+type="text"
+id="billNo"
+readonly>
+
+</div>
+
+<div class="input-box">
+
+<label>Date</label>
+
+<input
+type="date"
+id="billDate">
+
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="input-box">
+
+<label>Customer</label>
+
+<select id="customer" required>
+
+<option value="">Select Customer</option>
+
+</select>
+
+</div>
+
+<div class="input-box">
+
+<label>Mobile</label>
+
+<input
+type="text"
+id="mobile"
+readonly>
+
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="input-box">
+
+<label>Product</label>
+
+<select id="product" required>
+
+<option value="">Select Product</option>
+
+</select>
+
+</div>
+
+<div class="input-box">
+
+<label>Price</label>
+
+<input
+type="number"
+id="price"
+readonly>
+
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="input-box">
+
+<label>Quantity</label>
+
+<input
+type="number"
+id="qty"
+value="1"
+min="1">
+
+</div>
+
+<div class="input-box">
+
+<label>Total</label>
+
+<input
+type="number"
+id="total"
+readonly>
+
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="input-box">
+
+<label>GST (18%)</label>
+
+<input
+type="number"
+id="gst"
+readonly>
+
+</div>
+
+<div class="input-box">
+
+<label>Discount (%)</label>
+
+<input
+type="number"
+id="discount"
+value="0">
+
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="input-box">
+
+<label>Grand Total</label>
+
+<input
+type="number"
+id="grandTotal"
+readonly>
+
+</div>
+
+</div>
+
+<button
+type="button"
+class="btn"
+onclick="calculateBill()">
+
+<i class="fa-solid fa-calculator"></i>
+
+Calculate
+
+</button>
+
+<button
+type="submit"
+class="btn">
+
+<i class="fa-solid fa-file-invoice"></i>
+
+Generate Bill
+
+</button>
+
+<button
+type="button"
+class="btn"
+onclick="printBill()">
+
+<i class="fa-solid fa-print"></i>
+
+Print
+
+</button>
+
+<button
+type="button"
+class="btn"
+onclick="downloadPDF()">
+
+<i class="fa-solid fa-file-pdf"></i>
+
+PDF
+
+</button>
+
+</form>
+
+</div>
+<!-- Bill Preview -->
+
+<div class="section">
+
+    <h2>Bill Preview</h2>
+
+    <table class="bill-preview">
+
+        <tr>
+            <th>Bill No</th>
+            <td id="pBillNo">-</td>
+        </tr>
+
+        <tr>
+            <th>Date</th>
+            <td id="pDate">-</td>
+        </tr>
+
+        <tr>
+            <th>Customer</th>
+            <td id="pCustomer">-</td>
+        </tr>
+
+        <tr>
+            <th>Mobile</th>
+            <td id="pMobile">-</td>
+        </tr>
+
+        <tr>
+            <th>Product</th>
+            <td id="pProduct">-</td>
+        </tr>
+
+        <tr>
+            <th>Price</th>
+            <td id="pPrice">₹0</td>
+        </tr>
+
+        <tr>
+            <th>Quantity</th>
+            <td id="pQty">0</td>
+        </tr>
+
+        <tr>
+            <th>Total</th>
+            <td id="pTotal">₹0</td>
+        </tr>
+
+        <tr>
+            <th>GST</th>
+            <td id="pGST">₹0</td>
+        </tr>
+
+        <tr>
+            <th>Discount</th>
+            <td id="pDiscount">0%</td>
+        </tr>
+
+        <tr>
+            <th>Grand Total</th>
+            <td id="pGrandTotal"><strong>₹0</strong></td>
+        </tr>
+
+    </table>
+
+</div>
+
+<!-- Bill History -->
+
+<div class="section">
+
+    <h2>Bill History</h2>
+
+    <input
+        type="text"
+        id="searchBill"
+        placeholder="Search Bill No, Customer, Product..."
+        onkeyup="searchBills()">
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Bill No</th>
+                <th>Date</th>
+                <th>Customer</th>
+                <th>Product</th>
+                <th>Qty</th>
+                <th>Grand Total</th>
+                <th>Action</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="billHistory">
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</div>
+
+<script src="billing.js"></script>
+
+</body>
+</html>

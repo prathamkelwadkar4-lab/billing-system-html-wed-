@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Billing System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body class="login-page">
+
+<div class="login-container">
+
+    <div class="login-box">
+
+        <div class="login-header">
+
+            <i class="fa-solid fa-user-shield"></i>
+
+            <h2>Billing System</h2>
+
+            <p>Administrator Login</p>
+
+        </div>
+
+        <form id="loginForm">
+
+            <div class="input-group">
+
+                <label>Username</label>
+
+                <input
+                type="text"
+                id="username"
+                placeholder="Enter Username"
+                required>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Password</label>
+
+                <input
+                type="password"
+                id="password"
+                placeholder="Enter Password"
+                required>
+
+            </div>
+
+            <div class="remember">
+
+                <label>
+
+                    <input type="checkbox">
+
+                    Remember Me
+
+                </label>
+
+                <a href="#">Forgot Password?</a>
+
+            </div>
+
+            <button type="submit" class="login-btn">
+
+                <i class="fa-solid fa-right-to-bracket"></i>
+
+                Login
+
+            </button>
+
+        </form>
+
+        <div id="loginMessage"></div>
+
+        <div class="login-footer">
+
+            <p>
+
+                Demo Login
+
+            </p>
+
+            <p>
+
+                Username :
+                <strong>admin</strong>
+
+            </p>
+
+            <p>
+
+                Password :
+                <strong>1234</strong>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+document
+.getElementById("loginForm")
+.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let user=document.getElementById("username").value;
+
+let pass=document.getElementById("password").value;
+
+if(user==="admin" && pass==="1234"){
+
+alert("Login Successful");
+
+window.location.href="dashboard.html";
+
+}
+else{
+
+document.getElementById("loginMessage").innerHTML=
+"<span style='color:red;'>Invalid Username or Password</span>";
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
